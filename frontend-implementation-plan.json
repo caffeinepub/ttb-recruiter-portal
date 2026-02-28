@@ -1,0 +1,398 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "TalentHubHire (TTB) — Full ATS + Recruiter Referral Tracking SaaS Frontend",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement role-based access system with Admin and Recruiter roles including role selector on load and context-based access control",
+      "acceptanceCriteria": [
+        "A role selector or login screen appears on app load with Admin and Recruiter options",
+        "Selecting Recruiter hides all admin-only controls (role CRUD, candidate status update, commission adjustment, theme settings)",
+        "Selecting Admin reveals admin-only controls",
+        "Active role is stored in context and accessible throughout the app"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/contexts/RoleContext.tsx",
+          "operation": "create",
+          "description": "Create a context to manage the active user role (Admin or Recruiter) and current recruiter identity. Expose state for activeRole, currentRecruiterId, setRole function, and seeded recruiter/admin accounts (at least 2 recruiters and 1 admin)."
+        },
+        {
+          "path": "frontend/src/components/RoleSelector.tsx",
+          "operation": "create",
+          "description": "Build a role selection screen component that displays on app load, offering Admin and Recruiter role options. On selection, update the RoleContext and show a recruiter picker if Recruiter is chosen."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Replace AdminModeProvider with RoleContext provider. Add RoleSelector as a gate before rendering main router. Conditionally show routes based on active role."
+        },
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "modify",
+          "description": "Update navigation to use RoleContext instead of AdminModeContext. Show/hide admin panel link based on activeRole. Remove admin mode toggle button and replace with role display indicator."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Build Open Roles page with role cards displaying title, experience, location, CTC, status, and three action buttons including Copy Referral Link with clipboard functionality",
+      "acceptanceCriteria": [
+        "Open Roles page renders all roles from state as cards",
+        "Each card displays title, experience, location, CTC, and status",
+        "Each card has View Details, Submit Candidate, and Copy Referral Link buttons",
+        "Copy Referral Link generates URL with roleId and recruiterId and copies to clipboard",
+        "A confirmation toast is shown after copying"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/OpenRoles.tsx",
+          "operation": "modify",
+          "description": "Redesign role cards to display experience, location, CTC, and status badge. Replace the single detail trigger with three action buttons: View Details, Submit Candidate, and Copy Referral Link. Implement clipboard copy for referral URLs in format talenthubhire.com/apply?role={roleId}&ref={recruiterId} using navigator.clipboard API and show toast confirmation."
+        },
+        {
+          "path": "frontend/src/hooks/useToast.ts",
+          "operation": "create",
+          "description": "Create a custom hook for managing toast notifications with show/hide functions and message state for clipboard confirmations and form success messages."
+        },
+        {
+          "path": "frontend/src/components/Toast.tsx",
+          "operation": "create",
+          "description": "Build a toast notification component that displays temporary success/error messages with auto-dismiss and manual close functionality."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement Role Details view displaying comprehensive role information including commission range",
+      "acceptanceCriteria": [
+        "Clicking View Details opens a modal or detail page",
+        "All specified fields are displayed: title, client name, experience, location, CTC range, JD, skills, notice period, interview process, commission range, status",
+        "Commission range shows 20%–50%"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/RoleDetailModal.tsx",
+          "operation": "modify",
+          "description": "Expand the modal to display all required fields: client name (internal), experience, location, CTC range, full job description, required skills, notice period preference, interview process, commission range (20%–50%), and status. Ensure layout is clean and premium SaaS-styled."
+        },
+        {
+          "path": "frontend/src/contexts/RolesContext.tsx",
+          "operation": "modify",
+          "description": "Extend the Role interface to include: clientName, experience, location, ctcRange, fullDescription, requiredSkills (array), noticePeriod, interviewProcess, commissionRange. Update seed data for at least 4 roles with realistic values including these new fields."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build public Candidate Application page accessible via referral URL that parses query params, displays job details, and submits applications with automatic recruiter assignment",
+      "acceptanceCriteria": [
+        "Navigating to /apply?role=X&ref=Y renders the application page with role details for role X",
+        "Application form accepts candidate name, email, phone, and notes/resume link",
+        "Submitting the form creates a candidate record assigned to recruiter Y",
+        "Referral source is tagged as 'Referral Link' on the candidate record",
+        "The submission appears in recruiter Y's dashboard"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Apply.tsx",
+          "operation": "create",
+          "description": "Create a public application page that reads ?role= and ?ref= query parameters using TanStack Router search params. Display full role details from RolesContext for the specified roleId. Render an application form with fields for candidate name, email, phone, and resume link/notes. On submit, create a candidate record in CandidatesContext with source='Referral Link' and assignedRecruiterId from the ref param."
+        },
+        {
+          "path": "frontend/src/contexts/CandidatesContext.tsx",
+          "operation": "create",
+          "description": "Create a context to manage all candidate submissions. Define Candidate interface with id, name, email, phone, resumeNotes, roleId, assignedRecruiterId, source ('Manual' or 'Referral Link'), status ('Submitted', 'Screening', 'Interview', 'Rejected', 'Offer', 'Closed'), and submittedAt timestamp. Provide addCandidate, updateCandidateStatus, and getCandidatesByRecruiter functions."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register /apply route in TanStack Router that renders the Apply page component. Wrap the router with CandidatesContext provider."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add Manual Candidate Submission flow from role cards and navigation with form capturing candidate details and recruiter assignment",
+      "acceptanceCriteria": [
+        "Submit Candidate button opens a form (modal or page)",
+        "Form includes candidate name, email, phone, role selector (pre-filled from card if triggered from card), and notes",
+        "On submit, candidate record is created and assigned to the active recruiter with source = 'Manual'",
+        "Candidate appears immediately in the recruiter dashboard candidate table"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SubmitCandidateModal.tsx",
+          "operation": "create",
+          "description": "Build a modal component for manual candidate submission. Include form fields for name, email, phone, role selector (pre-filled if roleId prop provided), and notes/resume. On submit, call CandidatesContext.addCandidate with source='Manual' and assignedRecruiterId from RoleContext.currentRecruiterId. Show toast confirmation on success."
+        },
+        {
+          "path": "frontend/src/pages/OpenRoles.tsx",
+          "operation": "modify",
+          "description": "Wire Submit Candidate button on each role card to open SubmitCandidateModal with the card's roleId pre-filled."
+        },
+        {
+          "path": "frontend/src/pages/SubmitCandidate.tsx",
+          "operation": "modify",
+          "description": "Replace the existing form implementation with SubmitCandidateModal component, allowing manual submission without pre-filled role. Update to use CandidatesContext instead of local state."
+        },
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "modify",
+          "description": "Keep Submit Candidate navigation link visible for Recruiter role, pointing to /submit route."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build Recruiter Dashboard with summary stats, candidate submissions table, and referral link performance metrics",
+      "acceptanceCriteria": [
+        "Recruiter Dashboard is accessible only in Recruiter role",
+        "Stat cards show correct aggregated values computed from state",
+        "Candidate table shows all submissions by the recruiter with name, role, source, and current status",
+        "Status changes made by Admin are reflected in the recruiter's table",
+        "Referral Link Performance section shows per-role click/application/conversion counts",
+        "Commission Earned is calculated based on closed candidates and the recruiter's commission %"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/RecruiterDashboard.tsx",
+          "operation": "create",
+          "description": "Create recruiter dashboard page visible only when activeRole is Recruiter. Display stat cards computed from CandidatesContext: Total Submissions, Interviews (status='Interview'), Offers (status='Offer'), Closures (status='Closed'), Conversion Rate, Commission Earned (from RecruitersContext), Commission %. Render a candidate submissions table filtered by currentRecruiterId with columns: Candidate Name, Role, Source, Status. Include Referral Link Performance section showing per-role Clicks, Applications, and Conversions from ReferralTrackingContext."
+        },
+        {
+          "path": "frontend/src/contexts/RecruitersContext.tsx",
+          "operation": "create",
+          "description": "Create context to manage recruiter profiles. Define Recruiter interface with id, name, commissionPercent (default 20%), manualSubmissions, referralSubmissions, interviews, offers, closures, commissionEarned. Provide updateRecruiterCommission and calculateCommissionEarned functions. Seed at least 2 recruiter accounts."
+        },
+        {
+          "path": "frontend/src/contexts/ReferralTrackingContext.tsx",
+          "operation": "create",
+          "description": "Create context to simulate referral link tracking. Track clicks, applications, and conversions per roleId and recruiterId. Provide functions: trackClick, trackApplication (called when /apply form is submitted), trackConversion (called when candidate status becomes 'Closed'). Store counts in state."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register /recruiter/dashboard route in TanStack Router. Wrap router with RecruitersContext and ReferralTrackingContext providers. Add route guard to block access if activeRole is not Recruiter."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build Admin Dashboard with platform-wide stats, recruiter performance table, and candidate status management",
+      "acceptanceCriteria": [
+        "Admin Dashboard is accessible only in Admin role",
+        "Stat cards show correct platform-wide aggregated values",
+        "Recruiter Performance table lists all recruiters with computed metrics",
+        "Admin can change any candidate's status via a dropdown; change is reflected globally including in the recruiter's dashboard"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "operation": "create",
+          "description": "Create admin dashboard page visible only when activeRole is Admin. Display platform-wide stat cards: Total Recruiters (from RecruitersContext), Total Roles (from RolesContext), Total Submissions (all candidates), Total Closures. Render Recruiter Performance table listing all recruiters with columns: Recruiter Name, Manual Submissions, Referral Submissions, Interviews, Offers, Closures, Conversion %, Commission %. Include All Candidates section with table showing all candidates and a status dropdown for each candidate that calls CandidatesContext.updateCandidateStatus on change."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register /admin/dashboard route in TanStack Router pointing to AdminDashboard component. Add route guard to block access if activeRole is not Admin."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement Admin Role Management with add, edit, delete, and status toggle functionality",
+      "acceptanceCriteria": [
+        "Admin can add a new role via a form with all required fields",
+        "Admin can edit any existing role's details",
+        "Admin can delete a role",
+        "Admin can toggle a role's status between Active and Closed",
+        "At least 4 seeded roles are present on initial load"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminPanel.tsx",
+          "operation": "modify",
+          "description": "Update the admin panel to use the extended Role interface from RolesContext. Ensure the create/edit form includes all fields: title, clientName, experience, location, ctcRange, fullDescription, requiredSkills, noticePeriod, interviewProcess, commissionRange, status, priority. Preserve existing add, edit, delete, and toggle status functionality. Ensure at least 4 seeded roles are present in RolesContext."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure /admin/panel route is registered and guarded to allow access only when activeRole is Admin."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement commission management with recruiter-level commission % adjustment and auto-calculated commission earned",
+      "acceptanceCriteria": [
+        "Each recruiter starts with 20% commission",
+        "Admin can adjust commission % per recruiter within 20–50% range",
+        "Commission Earned is computed and displayed on both recruiter dashboard and admin table",
+        "Commission % changes are immediately reflected"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/contexts/RecruitersContext.tsx",
+          "operation": "modify",
+          "description": "Ensure each recruiter has commissionPercent field defaulting to 20%. Add updateRecruiterCommission function that enforces 20–50% range. Implement calculateCommissionEarned logic: (closures count × simulated CTC-based value) × commissionPercent. Update commissionEarned whenever a candidate status changes to 'Closed' or commission % is adjusted."
+        },
+        {
+          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "operation": "modify",
+          "description": "Add a commission % input or dropdown in the Recruiter Performance table for each recruiter. On change, call RecruitersContext.updateRecruiterCommission with the new value. Display updated Commission % and Commission Earned columns."
+        },
+        {
+          "path": "frontend/src/pages/RecruiterDashboard.tsx",
+          "operation": "modify",
+          "description": "Ensure Commission Earned and Commission % stat cards pull values from RecruitersContext and reflect updates in real time."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add Admin-only Global Theme Control panel with color pickers for primary and accent colors",
+      "acceptanceCriteria": [
+        "Theme Control section is visible only to Admin",
+        "Admin can pick a primary color and an accent color",
+        "Clicking Apply updates the CSS custom properties globally",
+        "UI components (buttons, badges, nav, cards) reflect the new colors after applying"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/contexts/ThemeContext.tsx",
+          "operation": "create",
+          "description": "Create a context to manage theme colors. Store primaryColor and accentColor in state with defaults (deep navy and vibrant teal). Provide setPrimaryColor, setAccentColor, and applyTheme functions. applyTheme should update CSS custom properties (e.g., --color-primary, --color-accent) on the document root."
+        },
+        {
+          "path": "frontend/src/components/ThemeControlPanel.tsx",
+          "operation": "create",
+          "description": "Build an admin-only theme control panel component with color picker inputs for primary and accent colors. Include an Apply button that calls ThemeContext.applyTheme. Only render this component when activeRole is Admin."
+        },
+        {
+          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "operation": "modify",
+          "description": "Include ThemeControlPanel component in the Admin Dashboard layout, positioned in a settings or configuration section."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the router with ThemeContext provider to make theme state accessible throughout the app."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add CSS custom properties for --color-primary and --color-accent in the :root selector. Use these variables in component styles for buttons, badges, nav, and cards to ensure theme changes apply globally."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Update footer with mailto link and WhatsApp Support button with pre-filled message",
+      "acceptanceCriteria": [
+        "Footer displays talenthubhire.hr@gmail.com as a clickable mailto: link",
+        "Footer displays a WhatsApp Support button",
+        "Clicking the WhatsApp button opens a new tab to wa.me with the pre-filled message",
+        "Both elements are visible on all pages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Footer.tsx",
+          "operation": "modify",
+          "description": "Add a clickable mailto: link for talenthubhire.hr@gmail.com. Add a WhatsApp Support button that opens https://wa.me/?text=Hi%20TalentHubHire%20Team%2C%20I%20have%20a%20query%20regarding%20the%20recruiter%20portal. in a new tab with target='_blank' and rel='noopener noreferrer'. Ensure both elements are visible and styled consistently with the premium SaaS design."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Apply premium SaaS visual design system with deep navy, vibrant teal, soft gold palette, smooth hover effects, rounded corners, shadows, and clean typography",
+      "acceptanceCriteria": [
+        "Deep navy, vibrant teal, and soft gold are used consistently as the primary palette",
+        "All interactive elements have visible hover transitions",
+        "Cards and modals use rounded-xl corners and soft shadows",
+        "Typography uses Inter for body text and Playfair Display for headings",
+        "Design is consistent across all pages and components"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Replace existing color tokens with deep navy (#0A1628) for primary background/nav, vibrant teal (#00C9B1) for primary action color, and soft gold (#F5C842) for accent. Ensure Inter is used for body text and Playfair Display for headings. Add global styles for smooth transitions on hover states."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Update theme colors to use deep navy, vibrant teal, and soft gold. Ensure rounded-xl is the default border radius for cards and modals. Add or adjust box-shadow utilities for soft shadows. Confirm Inter and Playfair Display are configured in fontFamily."
+        },
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "modify",
+          "description": "Apply deep navy background, vibrant teal for active links and hover states, and soft gold for accents. Ensure smooth transitions on all interactive elements."
+        },
+        {
+          "path": "frontend/src/components/Footer.tsx",
+          "operation": "modify",
+          "description": "Apply deep navy background, white text, and vibrant teal for link hover states. Ensure consistent spacing and typography with the rest of the app."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "modify",
+          "description": "Update hero section to use the generated hero banner image at frontend/public/assets/generated/hero-banner.dim_1440x480.png as background. Apply deep navy, vibrant teal, and soft gold color scheme. Use Playfair Display for hero heading and Inter for body text. Ensure rounded-xl corners and soft shadows on stat cards."
+        },
+        {
+          "path": "frontend/src/pages/OpenRoles.tsx",
+          "operation": "modify",
+          "description": "Apply rounded-xl corners and soft shadows to role cards. Use vibrant teal for action buttons with smooth hover transitions. Ensure consistent typography and spacing."
+        },
+        {
+          "path": "frontend/src/components/RoleDetailModal.tsx",
+          "operation": "modify",
+          "description": "Apply rounded-xl corners, soft shadows, and deep navy/white content backgrounds. Use vibrant teal for action elements and soft gold for accents. Ensure smooth transitions on interactive elements."
+        },
+        {
+          "path": "frontend/src/pages/RecruiterDashboard.tsx",
+          "operation": "modify",
+          "description": "Apply premium SaaS design with rounded-xl stat cards, soft shadows, vibrant teal for primary actions, and soft gold for accents. Ensure consistent typography."
+        },
+        {
+          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "operation": "modify",
+          "description": "Apply premium SaaS design with rounded-xl cards, soft shadows, vibrant teal for primary actions, and soft gold for accents. Ensure tables have clean styling with hover states."
+        },
+        {
+          "path": "frontend/src/pages/AdminPanel.tsx",
+          "operation": "modify",
+          "description": "Apply premium SaaS design to role management forms and tables. Use vibrant teal for add/edit/delete actions, soft gold for status indicators, rounded-xl corners, and soft shadows."
+        },
+        {
+          "path": "frontend/src/pages/Apply.tsx",
+          "operation": "modify",
+          "description": "Apply premium SaaS design to the public application page. Use deep navy for header, white/light gray for content background, vibrant teal for submit button, and rounded-xl corners with soft shadows on form container."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Rebuild app routing to support all required pages and URL patterns using TanStack Router with role-based guards",
+      "acceptanceCriteria": [
+        "All listed routes are registered and render the correct page component",
+        "/apply?role=X&ref=Y renders the public application page with correct role and recruiter context",
+        "Navigating to /recruiter/dashboard while in Admin role is either blocked or redirects",
+        "Navigating to /admin/dashboard or /admin/panel while in Recruiter role is either blocked or redirects"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Rebuild routing using TanStack Router to register all required routes: '/' (Home), '/roles' (Open Roles), '/roles/:roleId' or modal-based detail, '/apply' (Apply page with query params), '/submit' (Manual Submit Candidate), '/recruiter/dashboard' (Recruiter Dashboard), '/admin/dashboard' (Admin Dashboard), '/admin/panel' (Role Management). Implement route guards using RoleContext.activeRole to block /recruiter/* routes when activeRole is Admin and /admin/* routes when activeRole is Recruiter. Redirect unauthorized access to '/'."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "modify",
+          "description": "Wire the generated logo image at frontend/public/assets/generated/talenthub-logo.dim_200x200.png into the hero section or header as the TalentHubHire brand mark."
+        }
+      ]
+    }
+  ]
+}

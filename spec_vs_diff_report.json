@@ -1,0 +1,121 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-28T16:44:20.527Z",
+  "summary": "The diff implements the vast majority of the TalentHubHire requirements. Most core features are present: role-based access, open roles page, role detail modal, apply page, manual submission, recruiter dashboard, admin dashboard, admin panel, commission management, theme control, footer, design system, and routing. A few specific acceptance criteria have gaps or are partially addressed.",
+  "missing_requirements": [
+    {
+      "requirement": "Copy Referral Link must generate URL in the format talenthubhire.com/apply?role={roleId}&ref={recruiterId} using the branded domain, not window.location.origin",
+      "reason": "OpenRoles.tsx uses window.location.origin as the base URL instead of the required 'talenthubhire.com' domain format specified in REQ-2.",
+      "evidence": [
+        "frontend/src/pages/OpenRoles.tsx"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Commission Earned must be auto-calculated as (number of closures x simulated CTC-based value) x commission %. Display commission earned in both the recruiter dashboard and admin performance table based on dynamic computation.",
+      "reason": "RecruitersContext seeds static commissionEarned values rather than computing them dynamically from closures x CTC-based value x commission%. RecruiterDashboard and AdminDashboard read the static seeded value rather than a live calculation.",
+      "evidence": [
+        "frontend/src/contexts/RecruitersContext.tsx",
+        "frontend/src/pages/RecruiterDashboard.tsx",
+        "frontend/src/pages/AdminDashboard.tsx"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "On referral form submission, increment that recruiter's commission credit for future closures.",
+      "reason": "Apply.tsx calls addCandidate and trackApplication but does not call updateCommissionEarned or any mechanism to increment commission credit for the recruiter upon referral submission.",
+      "evidence": [
+        "frontend/src/pages/Apply.tsx"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Navigating to /recruiter/dashboard while in Admin role is either blocked or redirects; navigating to /admin/dashboard or /admin/panel while in Recruiter role is either blocked or redirects.",
+      "reason": "AdminDashboard and AdminPanel show an Access Denied message for non-admin roles but RecruiterDashboard does not block Admin access. No router-level redirect guards are present in App.tsx.",
+      "evidence": [
+        "frontend/src/pages/RecruiterDashboard.tsx",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "Seed at least 1 admin account in initial state alongside recruiter accounts.",
+      "reason": "RoleContext seeds 4 recruiter accounts but there is no explicit admin account data object with id/email seeded in initial state. Admin is only a role selection mode, not a seeded account record.",
+      "evidence": [
+        "frontend/src/contexts/RoleContext.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Admin navigation includes a Submit Candidate link, making the manual submission flow accessible to Admins.",
+      "reason": "REQ-5 specifies Submit Candidate is a recruiter feature accessible from role cards and recruiter navigation. Exposing it in the admin nav links was not requested.",
+      "evidence": [
+        "frontend/src/components/Navigation.tsx"
+      ]
+    },
+    {
+      "description": "Role priority field (High/Medium/Low) on job roles with priority color-coding displayed on cards and in detail modal.",
+      "reason": "REQ-3 and REQ-8 enumerate the required role fields and none include a priority field. This was added beyond the spec.",
+      "evidence": [
+        "frontend/src/contexts/RolesContext.tsx",
+        "frontend/src/components/RoleDetailModal.tsx",
+        "frontend/src/pages/AdminPanel.tsx",
+        "frontend/src/pages/OpenRoles.tsx"
+      ]
+    },
+    {
+      "description": "Search bar and status filter controls on the Open Roles page.",
+      "reason": "REQ-2 does not specify search or filter functionality on the Open Roles page. These were added beyond the requirements.",
+      "evidence": [
+        "frontend/src/pages/OpenRoles.tsx"
+      ]
+    },
+    {
+      "description": "Preset color swatches in the ThemeControlPanel in addition to color pickers.",
+      "reason": "REQ-10 specifies only color pickers for primary and accent colors. Preset swatch buttons were added as an unrequested extra feature.",
+      "evidence": [
+        "frontend/src/components/ThemeControlPanel.tsx"
+      ]
+    },
+    {
+      "description": "caffeine.ai attribution with UTM tracking link in the footer.",
+      "reason": "REQ-11 specifies only a mailto link and a WhatsApp button in the footer. A third-party attribution was not requested.",
+      "evidence": [
+        "frontend/src/components/Footer.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Footer.tsx",
+    "frontend/src/components/Navigation.tsx",
+    "frontend/src/components/RoleDetailModal.tsx",
+    "frontend/src/components/RoleSelector.tsx",
+    "frontend/src/components/SubmitCandidateModal.tsx",
+    "frontend/src/components/ThemeControlPanel.tsx",
+    "frontend/src/components/Toast.tsx",
+    "frontend/src/contexts/AdminModeContext.tsx",
+    "frontend/src/contexts/CandidatesContext.tsx",
+    "frontend/src/contexts/RecruitersContext.tsx",
+    "frontend/src/contexts/ReferralTrackingContext.tsx",
+    "frontend/src/contexts/RoleContext.tsx",
+    "frontend/src/contexts/RolesContext.tsx",
+    "frontend/src/contexts/ThemeContext.tsx",
+    "frontend/src/index.css",
+    "frontend/src/pages/AdminDashboard.tsx",
+    "frontend/src/pages/AdminPanel.tsx",
+    "frontend/src/pages/Apply.tsx",
+    "frontend/src/pages/Home.tsx",
+    "frontend/src/pages/Leaderboard.tsx",
+    "frontend/src/pages/Leads.tsx",
+    "frontend/src/pages/OpenRoles.tsx",
+    "frontend/src/pages/RecruiterDashboard.tsx",
+    "frontend/src/pages/SubmitCandidate.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

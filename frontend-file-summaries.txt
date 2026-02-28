@@ -1,0 +1,15 @@
+{
+  "frontend/src/index.css": "Global styles with OKLCH color system using dark navy and gold/amber palette, Inter font import, and semantic design tokens for light mode.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with Inter/Playfair Display fonts, navy/gold custom color tokens, card shadow utilities, and fade-in animation.",
+  "frontend/src/App.tsx": "Main app entry with TanStack Router setup registering all routes (/, /roles, /submit, /apply, /recruiter/dashboard, /admin/dashboard, /admin/panel), all context providers, and a role-gated AppInner that shows RoleSelector when no role is active.",
+  "frontend/src/components/Navigation.tsx": "Sticky top navigation bar using useRouter for navigation (avoiding strict Link typing), showing role-appropriate nav links for Admin or Recruiter, with user info display and Switch Role button.",
+  "frontend/src/components/Footer.tsx": "App footer with brand, quick links (using useRouter), mailto contact link, WhatsApp support button, and caffeine.ai attribution with UTM tracking.",
+  "frontend/src/pages/Home.tsx": "Home page with hero banner, live stats bar, features section, how-it-works steps, and CTA — uses useRouter().navigate() instead of Link components to avoid TanStack Router strict path typing errors.",
+  "frontend/src/pages/OpenRoles.tsx": "Open Roles page displaying 3 job cards (Senior Software Engineer, Product Manager, UX Designer) with role details, skills, and color-coded Open/Closed status badges.",
+  "frontend/src/pages/SubmitCandidate.tsx": "Submit Candidate page with a validated form (Recruiter Name, Candidate Name, Email, Phone, Role Applied), browser alert on success, and form reset.",
+  "frontend/src/pages/Leaderboard.tsx": "Leaderboard page with top-3 podium cards and a full rankings table showing 7 recruiters with submissions, closures, and INR-formatted commission earned.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder file for React Query hooks; no backend queries needed for this client-side application.",
+  "frontend/src/pages/AdminPanel.tsx": "Admin-only role management page with add/edit/delete/toggle-status functionality, fully updated to use the new Role interface fields (experience, fullDescription, requiredSkills, noticePeriod, priority, status as Active/Closed/On Hold) and string IDs.",
+  "frontend/src/pages/AdminDashboard.tsx": "Admin-only dashboard with platform-wide stats, tabbed interface for pipeline overview, all-candidates table with status dropdowns, recruiter performance table with commission % editing, and theme control panel.",
+  "frontend/src/pages/Apply.tsx": "Public candidate application page that reads role and ref query params via window.location.search, displays full job details, and submits applications with automatic recruiter assignment and referral tracking."
+}

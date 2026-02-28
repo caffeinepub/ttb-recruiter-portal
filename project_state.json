@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "TalentHubHire (TTB) — a premium React + TypeScript mini ATS + recruiter referral tracking SaaS for a community-based recruiter network. Features role-based access (Admin/Recruiter), open roles management, referral link system with automatic candidate ownership tracking, recruiter and admin dashboards, commission scaling (20–50%), WhatsApp integration, and admin theme control. State-managed with no backend required.",
+  "architectural_notes": [
+    "React 18 + TypeScript, functional components only, proper default exports, no object exports",
+    "All state managed via useState (roles, candidates, recruiters) — no backend required",
+    "Premium SaaS UI: deep navy, vibrant teal, soft gold accents, white backgrounds, smooth hover effects, rounded corners, soft shadows",
+    "Referral URLs simulated in state: talenthubhire.com/apply?role={id}&ref={recruiterId}"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- TalentHubHire logo mark — abstract talent/network icon in teal and gold on deep navy background (talenthub-logo.dim_200x200.png)\n- Hero banner background — abstract dark navy SaaS-style gradient with subtle geometric network node pattern in teal and gold (hero-banner.dim_1440x480.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-a-role-based-access-system-with-two-roles-admin-and-recruiter-the-app-must-show-a-role-selection-screen-on-load-or-a-simple-login-switcher-so-the-user-can-enter-as-either-admin-or-recruiter-store-the-active-role-in-react-state-context-all-admin-only-features-must-be-hidden-from-the-recruiter-view-seed-at-least-2-recruiter-accounts-and-1-admin-account-in-initial-state",
+      "title": "Implement a role-based access system with two roles — Admin and Recruiter. The app must show a role-selection screen on load (or a simple login switcher) so the user can enter as either Admin or Recruiter. Store the active role in React state/context. All admin-only features must be hidden from the Recruiter view. Seed at least 2 recruiter accounts and 1 admin account in initial state.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-open-roles-page-listing-all-job-roles-as-cards-each-card-must-display-role-title-experience-required-location-ctc-and-status-badge-each-card-must-include-exactly-three-action-buttons-view-details-submit-candidate-and-copy-referral-link-the-copy-referral-link-button-must-generate-a-url-in-the-format-talenthubhire-com-apply-role-roleid-ref-recruiterid-and-copy-it-to-the-clipboard-then-show-a-toast-confirmation",
+      "title": "Build an Open Roles page listing all job roles as cards. Each card must display: Role Title, Experience Required, Location, CTC, and Status badge. Each card must include exactly three action buttons: 'View Details', 'Submit Candidate', and 'Copy Referral Link'. The Copy Referral Link button must generate a URL in the format: talenthubhire.com/apply?role={roleId}&ref={recruiterId} and copy it to the clipboard, then show a toast/confirmation.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-role-details-view-modal-or-page-triggered-by-the-view-details-button-it-must-display-role-title-client-name-internal-experience-location-ctc-range-full-job-description-required-skills-notice-period-preference-interview-process-commission-range-20-50-and-status",
+      "title": "Implement a Role Details view (modal or page) triggered by the 'View Details' button. It must display: Role Title, Client Name (internal), Experience, Location, CTC Range, Full Job Description, Required Skills, Notice Period Preference, Interview Process, Commission Range (20%–50%), and Status.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-public-candidate-application-page-accessible-via-the-referral-url-apply-role-roleid-ref-recruiterid-this-page-must-parse-the-role-and-recruiter-ids-from-the-url-query-params-display-full-job-details-for-that-role-and-show-a-candidate-application-form-name-email-phone-resume-link-or-notes-on-form-submission-create-a-candidate-record-automatically-assigned-to-the-recruiter-whose-ref-id-is-in-the-url-track-referral-source-and-increment-that-recruiter-s-commission-credit-for-future-closures",
+      "title": "Build a public Candidate Application page accessible via the referral URL (/apply?role={roleId}&ref={recruiterId}). This page must: parse the role and recruiter IDs from the URL query params, display full job details for that role, and show a candidate application form (name, email, phone, resume link or notes). On form submission, create a candidate record automatically assigned to the recruiter whose ref ID is in the URL, track referral source, and increment that recruiter's commission credit for future closures.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-manual-candidate-submission-flow-accessible-from-the-submit-candidate-button-on-role-cards-and-from-the-recruiter-s-navigation-the-form-must-capture-candidate-name-email-phone-role-pre-filled-if-triggered-from-a-role-card-and-any-notes-on-submission-create-a-candidate-record-assigned-to-the-currently-logged-in-recruiter-with-source-tagged-as-manual-the-candidate-must-immediately-appear-in-the-recruiter-s-dashboard-table",
+      "title": "Add a Manual Candidate Submission flow accessible from the 'Submit Candidate' button on role cards and from the recruiter's navigation. The form must capture: candidate name, email, phone, role (pre-filled if triggered from a role card), and any notes. On submission, create a candidate record assigned to the currently logged-in recruiter with source tagged as 'Manual'. The candidate must immediately appear in the recruiter's dashboard table.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-recruiter-dashboard-page-visible-only-when-the-active-role-is-recruiter-it-must-display-summary-stat-cards-total-submissions-interviews-offers-closures-conversion-rate-commission-earned-commission-a-candidate-submissions-table-with-columns-for-candidate-name-role-source-manual-referral-and-status-submitted-screening-interview-rejected-offer-closed-and-a-referral-link-performance-section-showing-clicks-applications-and-conversions-per-role-candidate-statuses-in-the-table-must-reflect-any-updates-made-by-the-admin",
+      "title": "Build a Recruiter Dashboard page visible only when the active role is Recruiter. It must display: summary stat cards (Total Submissions, Interviews, Offers, Closures, Conversion Rate, Commission Earned, Commission %), a candidate submissions table with columns for Candidate Name, Role, Source (Manual/Referral), and Status (Submitted / Screening / Interview / Rejected / Offer / Closed), and a Referral Link Performance section showing Clicks, Applications, and Conversions per role. Candidate statuses in the table must reflect any updates made by the Admin.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-admin-dashboard-page-visible-only-when-the-active-role-is-admin-it-must-display-summary-stat-cards-total-recruiters-total-roles-total-submissions-total-closures-a-recruiter-performance-table-with-columns-for-recruiter-name-manual-submissions-referral-submissions-interviews-offers-closures-conversion-commission-and-an-all-candidates-section-where-the-admin-can-update-individual-candidate-statuses-via-a-dropdown-submitted-screening-interview-rejected-offer-closed",
+      "title": "Build an Admin Dashboard page visible only when the active role is Admin. It must display: summary stat cards (Total Recruiters, Total Roles, Total Submissions, Total Closures), a Recruiter Performance table with columns for Recruiter Name, Manual Submissions, Referral Submissions, Interviews, Offers, Closures, Conversion %, Commission %, and an All Candidates section where the Admin can update individual candidate statuses via a dropdown (Submitted / Screening / Interview / Rejected / Offer / Closed).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-admin-role-management-feature-admin-must-be-able-to-add-new-roles-with-all-role-details-fields-edit-existing-roles-delete-roles-and-change-role-status-active-closed-this-functionality-must-be-accessible-from-the-admin-panel-dashboard-seed-at-least-4-sample-roles-with-realistic-data-including-client-name-jd-skills-notice-period-interview-process-ctc-range-and-commission-range",
+      "title": "Implement the Admin Role Management feature. Admin must be able to: Add new roles (with all Role Details fields), Edit existing roles, Delete roles, and Change role status (Active/Closed). This functionality must be accessible from the Admin Panel/Dashboard. Seed at least 4 sample roles with realistic data including client name, JD, skills, notice period, interview process, CTC range, and commission range.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-commission-management-each-recruiter-must-have-a-commission-percentage-stored-in-state-defaulting-to-20-admin-must-be-able-to-adjust-any-recruiter-s-commission-between-20-and-50-from-the-recruiter-performance-table-or-a-dedicated-control-commission-earned-must-be-auto-calculated-as-number-of-closures-for-that-recruiter-a-simulated-ctc-based-value-commission-display-commission-earned-in-both-the-recruiter-dashboard-and-admin-performance-table",
+      "title": "Implement commission management. Each recruiter must have a commission percentage stored in state, defaulting to 20%. Admin must be able to adjust any recruiter's commission % between 20% and 50% from the Recruiter Performance table or a dedicated control. Commission Earned must be auto-calculated as: (number of closures for that recruiter × a simulated CTC-based value) × commission %. Display commission earned in both the recruiter dashboard and admin performance table.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-admin-only-global-theme-control-panel-admin-can-change-the-primary-color-and-accent-color-using-color-pickers-applying-the-theme-must-update-the-css-custom-properties-used-throughout-the-app-in-real-time-so-all-components-reflect-the-new-colors",
+      "title": "Add an Admin-only Global Theme Control panel. Admin can change the primary color and accent color using color pickers. Applying the theme must update the CSS custom properties used throughout the app in real time so all components reflect the new colors.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-footer-to-include-a-clickable-mailto-link-to-talenthubhire-hr-gmail-com-and-a-whatsapp-support-button-that-opens-a-new-tab-to-https-wa-me-text-hi-20talenthubhire-20team-2c-20i-20have-20a-20query-20regarding-20the-20recruiter-20portal-with-the-pre-filled-message-hi-talenthubhire-team-i-have-a-query-regarding-the-recruiter-portal",
+      "title": "Update the footer to include: a clickable mailto link to talenthubhire.hr@gmail.com, and a WhatsApp Support button that opens a new tab to https://wa.me/?text=Hi%20TalentHubHire%20Team%2C%20I%20have%20a%20query%20regarding%20the%20recruiter%20portal. with the pre-filled message 'Hi TalentHubHire Team, I have a query regarding the recruiter portal.'",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-premium-saas-visual-design-system-throughout-the-entire-app-use-deep-navy-0a1628-or-similar-as-the-primary-background-nav-color-vibrant-teal-00c9b1-or-similar-as-the-primary-action-color-soft-gold-f5c842-or-similar-as-the-accent-color-white-light-gray-for-content-backgrounds-add-smooth-hover-effects-rounded-corners-rounded-xl-or-larger-soft-box-shadows-and-clean-inter-playfair-display-typography-all-pages-landing-open-roles-dashboards-admin-panel-application-page-footer-must-consistently-use-this-design-language",
+      "title": "Apply a premium SaaS visual design system throughout the entire app. Use: deep navy (#0A1628 or similar) as the primary background/nav color, vibrant teal (#00C9B1 or similar) as the primary action color, soft gold (#F5C842 or similar) as the accent color, white/light gray for content backgrounds. Add smooth hover effects, rounded corners (rounded-xl or larger), soft box shadows, and clean Inter/Playfair Display typography. All pages — landing, open roles, dashboards, admin panel, application page, footer — must consistently use this design language.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rebuild-the-app-routing-to-support-all-required-pages-and-url-patterns-landing-home-roles-open-roles-roles-roleid-or-modal-based-role-detail-apply-public-candidate-application-via-referral-link-reads-role-and-ref-query-params-recruiter-dashboard-recruiter-dashboard-admin-dashboard-admin-dashboard-admin-panel-role-management-use-tanstack-router-already-in-the-project-for-all-routes",
+      "title": "Rebuild the app routing to support all required pages and URL patterns: '/' (Landing/Home), '/roles' (Open Roles), '/roles/:roleId' or modal-based role detail, '/apply' (Public Candidate Application via referral link, reads ?role= and ?ref= query params), '/recruiter/dashboard' (Recruiter Dashboard), '/admin/dashboard' (Admin Dashboard), '/admin/panel' (Role Management). Use TanStack Router (already in the project) for all routes.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Role-based system: Admin and Recruiter roles with distinct permissions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Open Roles page with role cards showing title, experience, location, CTC, status, and 3 action buttons",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Referral link system generating unique URLs with role ID and recruiter ID for automatic candidate ownership and commission tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Role Details page showing full job info including client name, JD, skills, notice period, interview process, commission range",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Manual candidate submission by recruiter with status tracking in dashboard",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Recruiter dashboard with submission stats, commission earned, candidate status table, and referral link performance",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Admin dashboard with platform stats, recruiter performance table, and candidate status update capability",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Commission structure: default 20%, scalable to 50%, admin-adjustable per recruiter, auto-calculated on closure",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Footer with clickable contact email and WhatsApp support button with pre-filled message",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Admin-only global theme color control (primary and accent colors)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "TalentHubHire",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

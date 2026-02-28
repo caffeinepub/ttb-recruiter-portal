@@ -1,0 +1,287 @@
+{
+  "kind": "build_request",
+  "title": "TalentHubHire (TTB) — Full ATS + Recruiter Referral Tracking SaaS",
+  "projectName": "TalentHubHire",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement a role-based access system with two roles — Admin and Recruiter. The app must show a role-selection screen on load (or a simple login switcher) so the user can enter as either Admin or Recruiter. Store the active role in React state/context. All admin-only features must be hidden from the Recruiter view. Seed at least 2 recruiter accounts and 1 admin account in initial state.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "There must be two roles: 1️⃣ Admin ... 2️⃣ Recruiter"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A role selector or login screen appears on app load with Admin and Recruiter options",
+        "Selecting Recruiter hides all admin-only controls (role CRUD, candidate status update, commission adjustment, theme settings)",
+        "Selecting Admin reveals admin-only controls",
+        "Active role is stored in context and accessible throughout the app"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Build an Open Roles page listing all job roles as cards. Each card must display: Role Title, Experience Required, Location, CTC, and Status badge. Each card must include exactly three action buttons: 'View Details', 'Submit Candidate', and 'Copy Referral Link'. The Copy Referral Link button must generate a URL in the format: talenthubhire.com/apply?role={roleId}&ref={recruiterId} and copy it to the clipboard, then show a toast/confirmation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Each role card must display: Role Title, Experience Required, Location, CTC, Status",
+          "Each role must include THREE buttons: View Details, Submit Candidate, Copy Referral Link"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Open Roles page renders all roles from state as cards",
+        "Each card displays title, experience, location, CTC, and status",
+        "Each card has View Details, Submit Candidate, and Copy Referral Link buttons",
+        "Copy Referral Link generates URL with roleId and recruiterId and copies to clipboard",
+        "A confirmation toast is shown after copying"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a Role Details view (modal or page) triggered by the 'View Details' button. It must display: Role Title, Client Name (internal), Experience, Location, CTC Range, Full Job Description, Required Skills, Notice Period Preference, Interview Process, Commission Range (20%–50%), and Status.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "When clicking 'View Details', show: Role Title, Client Name (internal), Experience, Location, CTC Range, Full Job Description, Required Skills, Notice Period Preference, Interview Process, Commission Range (20%–50%), Status"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking View Details opens a modal or detail page",
+        "All specified fields are displayed: title, client name, experience, location, CTC range, JD, skills, notice period, interview process, commission range, status",
+        "Commission range shows 20%–50%"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a public Candidate Application page accessible via the referral URL (/apply?role={roleId}&ref={recruiterId}). This page must: parse the role and recruiter IDs from the URL query params, display full job details for that role, and show a candidate application form (name, email, phone, resume link or notes). On form submission, create a candidate record automatically assigned to the recruiter whose ref ID is in the URL, track referral source, and increment that recruiter's commission credit for future closures.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "When candidate opens that link: They should see: Full Job Details, Apply Form",
+          "The system must: Automatically assign that candidate to the recruiter whose referral link was used, Track referral source, Add commission credit to that recruiter"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navigating to /apply?role=X&ref=Y renders the application page with role details for role X",
+        "Application form accepts candidate name, email, phone, and notes/resume link",
+        "Submitting the form creates a candidate record assigned to recruiter Y",
+        "Referral source is tagged as 'Referral Link' on the candidate record",
+        "The submission appears in recruiter Y's dashboard"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add a Manual Candidate Submission flow accessible from the 'Submit Candidate' button on role cards and from the recruiter's navigation. The form must capture: candidate name, email, phone, role (pre-filled if triggered from a role card), and any notes. On submission, create a candidate record assigned to the currently logged-in recruiter with source tagged as 'Manual'. The candidate must immediately appear in the recruiter's dashboard table.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Recruiter can manually submit candidate. After submission: Candidate must appear in recruiter dashboard with status tracking."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Submit Candidate button opens a form (modal or page)",
+        "Form includes candidate name, email, phone, role selector (pre-filled from card if triggered from card), and notes",
+        "On submit, candidate record is created and assigned to the active recruiter with source = 'Manual'",
+        "Candidate appears immediately in the recruiter dashboard candidate table"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build a Recruiter Dashboard page visible only when the active role is Recruiter. It must display: summary stat cards (Total Submissions, Interviews, Offers, Closures, Conversion Rate, Commission Earned, Commission %), a candidate submissions table with columns for Candidate Name, Role, Source (Manual/Referral), and Status (Submitted / Screening / Interview / Rejected / Offer / Closed), and a Referral Link Performance section showing Clicks, Applications, and Conversions per role. Candidate statuses in the table must reflect any updates made by the Admin.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Recruiter must see: Total Submissions, Interviews, Offers, Closures, Conversion Rate, Commission Earned, Commission %",
+          "Table of submitted candidates with status",
+          "Referral Link Performance: Clicks, Applications, Conversions"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Recruiter Dashboard is accessible only in Recruiter role",
+        "Stat cards show correct aggregated values computed from state",
+        "Candidate table shows all submissions by the recruiter with name, role, source, and current status",
+        "Status changes made by Admin are reflected in the recruiter's table",
+        "Referral Link Performance section shows per-role click/application/conversion counts",
+        "Commission Earned is calculated based on closed candidates and the recruiter's commission %"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Build an Admin Dashboard page visible only when the active role is Admin. It must display: summary stat cards (Total Recruiters, Total Roles, Total Submissions, Total Closures), a Recruiter Performance table with columns for Recruiter Name, Manual Submissions, Referral Submissions, Interviews, Offers, Closures, Conversion %, Commission %, and an All Candidates section where the Admin can update individual candidate statuses via a dropdown (Submitted / Screening / Interview / Rejected / Offer / Closed).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Admin must see: Total Recruiters, Total Roles, Total Submissions, Total Closures",
+          "Recruiter Performance Table",
+          "Admin can update candidate status."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin Dashboard is accessible only in Admin role",
+        "Stat cards show correct platform-wide aggregated values",
+        "Recruiter Performance table lists all recruiters with computed metrics",
+        "Admin can change any candidate's status via a dropdown; change is reflected globally including in the recruiter's dashboard"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement the Admin Role Management feature. Admin must be able to: Add new roles (with all Role Details fields), Edit existing roles, Delete roles, and Change role status (Active/Closed). This functionality must be accessible from the Admin Panel/Dashboard. Seed at least 4 sample roles with realistic data including client name, JD, skills, notice period, interview process, CTC range, and commission range.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Admin Can: Add/Edit/Delete roles, Change role status"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can add a new role via a form with all required fields",
+        "Admin can edit any existing role's details",
+        "Admin can delete a role",
+        "Admin can toggle a role's status between Active and Closed",
+        "At least 4 seeded roles are present on initial load"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Implement commission management. Each recruiter must have a commission percentage stored in state, defaulting to 20%. Admin must be able to adjust any recruiter's commission % between 20% and 50% from the Recruiter Performance table or a dedicated control. Commission Earned must be auto-calculated as: (number of closures for that recruiter × a simulated CTC-based value) × commission %. Display commission earned in both the recruiter dashboard and admin performance table.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Default commission: 20%, Can scale up to 50%, Admin can manually adjust recruiter commission %, Commission auto-calculated per successful closure"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each recruiter starts with 20% commission",
+        "Admin can adjust commission % per recruiter within 20–50% range",
+        "Commission Earned is computed and displayed on both recruiter dashboard and admin table",
+        "Commission % changes are immediately reflected"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Add an Admin-only Global Theme Control panel. Admin can change the primary color and accent color using color pickers. Applying the theme must update the CSS custom properties used throughout the app in real time so all components reflect the new colors.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Admin can: Change primary color, Change accent color, Apply theme globally"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Theme Control section is visible only to Admin",
+        "Admin can pick a primary color and an accent color",
+        "Clicking Apply updates the CSS custom properties globally",
+        "UI components (buttons, badges, nav, cards) reflect the new colors after applying"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Update the footer to include: a clickable mailto link to talenthubhire.hr@gmail.com, and a WhatsApp Support button that opens a new tab to https://wa.me/?text=Hi%20TalentHubHire%20Team%2C%20I%20have%20a%20query%20regarding%20the%20recruiter%20portal. with the pre-filled message 'Hi TalentHubHire Team, I have a query regarding the recruiter portal.'",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Footer must include: Contact Email: talenthubhire.hr@gmail.com (clickable mailto link), WhatsApp Support Button: Opens WhatsApp with pre-filled message"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Footer displays talenthubhire.hr@gmail.com as a clickable mailto: link",
+        "Footer displays a WhatsApp Support button",
+        "Clicking the WhatsApp button opens a new tab to wa.me with the pre-filled message",
+        "Both elements are visible on all pages"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Apply a premium SaaS visual design system throughout the entire app. Use: deep navy (#0A1628 or similar) as the primary background/nav color, vibrant teal (#00C9B1 or similar) as the primary action color, soft gold (#F5C842 or similar) as the accent color, white/light gray for content backgrounds. Add smooth hover effects, rounded corners (rounded-xl or larger), soft box shadows, and clean Inter/Playfair Display typography. All pages — landing, open roles, dashboards, admin panel, application page, footer — must consistently use this design language.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Use elegant SaaS-style colors like deep navy, vibrant teal, soft gold accents, white backgrounds, smooth hover effects, rounded corners, soft shadows, and clean typography"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Deep navy, vibrant teal, and soft gold are used consistently as the primary palette",
+        "All interactive elements have visible hover transitions",
+        "Cards and modals use rounded-xl corners and soft shadows",
+        "Typography uses Inter for body text and Playfair Display for headings",
+        "Design is consistent across all pages and components"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Rebuild the app routing to support all required pages and URL patterns: '/' (Landing/Home), '/roles' (Open Roles), '/roles/:roleId' or modal-based role detail, '/apply' (Public Candidate Application via referral link, reads ?role= and ?ref= query params), '/recruiter/dashboard' (Recruiter Dashboard), '/admin/dashboard' (Admin Dashboard), '/admin/panel' (Role Management). Use TanStack Router (already in the project) for all routes.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "When candidate opens that link: They should see: Full Job Details, Apply Form"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All listed routes are registered and render the correct page component",
+        "/apply?role=X&ref=Y renders the public application page with correct role and recruiter context",
+        "Navigating to /recruiter/dashboard while in Admin role is either blocked or redirects",
+        "Navigating to /admin/dashboard or /admin/panel while in Recruiter role is either blocked or redirects"
+      ]
+    }
+  ],
+  "constraints": [
+    "No backend required — all state must be managed with React useState and context",
+    "Use only functional React components with proper default exports",
+    "Do not edit files in frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or frontend/src/components/ui",
+    "Referral link tracking must be simulated entirely in client state",
+    "Commission must be constrained to the 20%–50% range"
+  ],
+  "nonGoals": [
+    "No backend persistence (Motoko backend is not used for this build)",
+    "No real authentication — role switching is a UI-level simulation",
+    "No real URL navigation to talenthubhire.com — referral links are simulated",
+    "No email sending — mailto link only",
+    "No SMS or push notifications"
+  ],
+  "imageRequirements": {
+    "required": [
+      "TalentHubHire logo mark — abstract talent/network icon in teal and gold on deep navy background (talenthub-logo.dim_200x200.png)",
+      "Hero banner background — abstract dark navy SaaS-style gradient with subtle geometric network node pattern in teal and gold (hero-banner.dim_1440x480.png)"
+    ],
+    "edits": []
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-28T16:44:20.532Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 13,
+    "implemented": 13,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Implement a role-based access system with two roles — Admin and Recruiter. The app must show a role-selection screen on load (or a simple login switcher) so the user can enter as either Admin or Recruiter. Store the active role in React state/context. All admin-only features must be hidden from the Recruiter view. Seed at least 2 recruiter accounts and 1 admin account in initial state.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/contexts/RoleContext.tsx",
+          "frontend/src/components/RoleSelector.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/Navigation.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/contexts/RoleContext.tsx",
+          "frontend/src/components/RoleSelector.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/Navigation.tsx"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Add an Admin-only Global Theme Control panel. Admin can change the primary color and accent color using color pickers. Applying the theme must update the CSS custom properties used throughout the app in real time so all components reflect the new colors.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/contexts/ThemeContext.tsx",
+          "frontend/src/components/ThemeControlPanel.tsx",
+          "frontend/src/pages/AdminDashboard.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/contexts/ThemeContext.tsx",
+          "frontend/src/components/ThemeControlPanel.tsx",
+          "frontend/src/pages/AdminDashboard.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Update the footer to include: a clickable mailto link to talenthubhire.hr@gmail.com, and a WhatsApp Support button that opens a new tab to https://wa.me/?text=Hi%20TalentHubHire%20Team%2C%20I%20have%20a%20query%20regarding%20the%20recruiter%20portal. with the pre-filled message 'Hi TalentHubHire Team, I have a query regarding the recruiter portal.'",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Footer.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Footer.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Apply a premium SaaS visual design system throughout the entire app. Use: deep navy (#0A1628 or similar) as the primary background/nav color, vibrant teal (#00C9B1 or similar) as the primary action color, soft gold (#F5C842 or similar) as the accent color, white/light gray for content backgrounds. Add smooth hover effects, rounded corners (rounded-xl or larger), soft box shadows, and clean Inter/Playfair Display typography. All pages — landing, open roles, dashboards, admin panel, application page, footer — must consistently use this design language.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/Navigation.tsx",
+          "frontend/src/components/Footer.tsx",
+          "frontend/src/pages/Home.tsx",
+          "frontend/src/pages/OpenRoles.tsx",
+          "frontend/src/components/RoleDetailModal.tsx",
+          "frontend/src/pages/RecruiterDashboard.tsx",
+          "frontend/src/pages/AdminDashboard.tsx",
+          "frontend/src/pages/AdminPanel.tsx",
+          "frontend/src/pages/Apply.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/Navigation.tsx",
+          "frontend/src/components/Footer.tsx",
+          "frontend/src/pages/Home.tsx",
+          "frontend/src/pages/OpenRoles.tsx",
+          "frontend/src/components/RoleDetailModal.tsx",
+          "frontend/src/pages/RecruiterDashboard.tsx",
+          "frontend/src/pages/AdminDashboard.tsx",
+          "frontend/src/pages/AdminPanel.tsx",
+          "frontend/src/pages/Apply.tsx"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Rebuild the app routing to support all required pages and URL patterns: '/' (Landing/Home), '/roles' (Open Roles), '/roles/:roleId' or modal-based role detail, '/apply' (Public Candidate Application via referral link, reads ?role= and ?ref= query params), '/recruiter/dashboard' (Recruiter Dashboard), '/admin/dashboard' (Admin Dashboard), '/admin/panel' (Role Management). Use TanStack Router (already in the project) for all routes.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/pages/Home.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/pages/Home.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Build an Open Roles page listing all job roles as cards. Each card must display: Role Title, Experience Required, Location, CTC, and Status badge. Each card must include exactly three action buttons: 'View Details', 'Submit Candidate', and 'Copy Referral Link'. The Copy Referral Link button must generate a URL in the format: talenthubhire.com/apply?role={roleId}&ref={recruiterId} and copy it to the clipboard, then show a toast/confirmation.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/OpenRoles.tsx",
+          "frontend/src/hooks/useToast.ts",
+          "frontend/src/components/Toast.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/OpenRoles.tsx",
+          "frontend/src/components/Toast.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Implement a Role Details view (modal or page) triggered by the 'View Details' button. It must display: Role Title, Client Name (internal), Experience, Location, CTC Range, Full Job Description, Required Skills, Notice Period Preference, Interview Process, Commission Range (20%–50%), and Status.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/RoleDetailModal.tsx",
+          "frontend/src/contexts/RolesContext.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/RoleDetailModal.tsx",
+          "frontend/src/contexts/RolesContext.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Build a public Candidate Application page accessible via the referral URL (/apply?role={roleId}&ref={recruiterId}). This page must: parse the role and recruiter IDs from the URL query params, display full job details for that role, and show a candidate application form (name, email, phone, resume link or notes). On form submission, create a candidate record automatically assigned to the recruiter whose ref ID is in the URL, track referral source, and increment that recruiter's commission credit for future closures.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/Apply.tsx",
+          "frontend/src/contexts/CandidatesContext.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/Apply.tsx",
+          "frontend/src/contexts/CandidatesContext.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Add a Manual Candidate Submission flow accessible from the 'Submit Candidate' button on role cards and from the recruiter's navigation. The form must capture: candidate name, email, phone, role (pre-filled if triggered from a role card), and any notes. On submission, create a candidate record assigned to the currently logged-in recruiter with source tagged as 'Manual'. The candidate must immediately appear in the recruiter's dashboard table.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/SubmitCandidateModal.tsx",
+          "frontend/src/pages/OpenRoles.tsx",
+          "frontend/src/pages/SubmitCandidate.tsx",
+          "frontend/src/components/Navigation.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/SubmitCandidateModal.tsx",
+          "frontend/src/pages/OpenRoles.tsx",
+          "frontend/src/pages/SubmitCandidate.tsx",
+          "frontend/src/components/Navigation.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Build a Recruiter Dashboard page visible only when the active role is Recruiter. It must display: summary stat cards (Total Submissions, Interviews, Offers, Closures, Conversion Rate, Commission Earned, Commission %), a candidate submissions table with columns for Candidate Name, Role, Source (Manual/Referral), and Status (Submitted / Screening / Interview / Rejected / Offer / Closed), and a Referral Link Performance section showing Clicks, Applications, and Conversions per role. Candidate statuses in the table must reflect any updates made by the Admin.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/RecruiterDashboard.tsx",
+          "frontend/src/contexts/RecruitersContext.tsx",
+          "frontend/src/contexts/ReferralTrackingContext.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/RecruiterDashboard.tsx",
+          "frontend/src/contexts/RecruitersContext.tsx",
+          "frontend/src/contexts/ReferralTrackingContext.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Build an Admin Dashboard page visible only when the active role is Admin. It must display: summary stat cards (Total Recruiters, Total Roles, Total Submissions, Total Closures), a Recruiter Performance table with columns for Recruiter Name, Manual Submissions, Referral Submissions, Interviews, Offers, Closures, Conversion %, Commission %, and an All Candidates section where the Admin can update individual candidate statuses via a dropdown (Submitted / Screening / Interview / Rejected / Offer / Closed).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/AdminDashboard.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/AdminDashboard.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Implement the Admin Role Management feature. Admin must be able to: Add new roles (with all Role Details fields), Edit existing roles, Delete roles, and Change role status (Active/Closed). This functionality must be accessible from the Admin Panel/Dashboard. Seed at least 4 sample roles with realistic data including client name, JD, skills, notice period, interview process, CTC range, and commission range.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/AdminPanel.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/AdminPanel.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Implement commission management. Each recruiter must have a commission percentage stored in state, defaulting to 20%. Admin must be able to adjust any recruiter's commission % between 20% and 50% from the Recruiter Performance table or a dedicated control. Commission Earned must be auto-calculated as: (number of closures for that recruiter × a simulated CTC-based value) × commission %. Display commission earned in both the recruiter dashboard and admin performance table.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/contexts/RecruitersContext.tsx",
+          "frontend/src/pages/AdminDashboard.tsx",
+          "frontend/src/pages/RecruiterDashboard.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/contexts/RecruitersContext.tsx",
+          "frontend/src/pages/AdminDashboard.tsx",
+          "frontend/src/pages/RecruiterDashboard.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/public/assets/generated/hero-banner.dim_1440x480.png",
+    "frontend/public/assets/generated/talenthub-logo.dim_200x200.png",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Footer.tsx",
+    "frontend/src/components/Navigation.tsx",
+    "frontend/src/components/RoleDetailModal.tsx",
+    "frontend/src/components/RoleSelector.tsx",
+    "frontend/src/components/SubmitCandidateModal.tsx",
+    "frontend/src/components/ThemeControlPanel.tsx",
+    "frontend/src/components/Toast.tsx",
+    "frontend/src/contexts/AdminModeContext.tsx",
+    "frontend/src/contexts/CandidatesContext.tsx",
+    "frontend/src/contexts/RecruitersContext.tsx",
+    "frontend/src/contexts/ReferralTrackingContext.tsx",
+    "frontend/src/contexts/RoleContext.tsx",
+    "frontend/src/contexts/RolesContext.tsx",
+    "frontend/src/contexts/ThemeContext.tsx",
+    "frontend/src/index.css",
+    "frontend/src/pages/AdminDashboard.tsx",
+    "frontend/src/pages/AdminPanel.tsx",
+    "frontend/src/pages/Apply.tsx",
+    "frontend/src/pages/Home.tsx",
+    "frontend/src/pages/Leaderboard.tsx",
+    "frontend/src/pages/Leads.tsx",
+    "frontend/src/pages/OpenRoles.tsx",
+    "frontend/src/pages/RecruiterDashboard.tsx",
+    "frontend/src/pages/SubmitCandidate.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
